@@ -1,0 +1,175 @@
+{
+  "theme": "Light with Dark Mode support",
+  "archetype": "4 (Swiss & High-Contrast)",
+  "domain": "Enterprise SaaS / Utility Apps",
+  "brand_identity": {
+    "vibe": "Objective, rigid, functional, precise.",
+    "core_principles": [
+      "Color is Function Only: 95% of the UI should be monochrome. Color exists only to guide action or indicate status (Present/Absent/Late).",
+      "Kiosk First: The employee facing app must have a massive, single-action button, clear camera bounding box, and instant toast feedback.",
+      "Control Room Admin: The admin dashboard uses dense, hierarchical grids for rapid scanning."
+    ]
+  },
+  "typography": {
+    "rules": {
+      "anti_default": "Avoid Inter/Roboto. Use brutalist/swiss fonts.",
+      "hierarchy": "Radical weight contrast (Black vs Light).",
+      "spacing": "Tight tracking on headings, loose line-height on body text."
+    },
+    "fonts": {
+      "headings": {
+        "family": "Cabinet Grotesk, sans-serif",
+        "weights": ["300", "800", "900"],
+        "usage": "Use for massive kiosk buttons, dashboard KPI numbers, and page titles."
+      },
+      "body": {
+        "family": "IBM Plex Sans, sans-serif",
+        "weights": ["400", "500", "600"],
+        "usage": "Data tables, forms, toast messages, detailed admin views."
+      },
+      "mono": {
+        "family": "IBM Plex Mono, monospace",
+        "usage": "Employee IDs, Geolocation Coordinates, Time stamps."
+      }
+    },
+    "scale": {
+      "h1": "text-4xl sm:text-5xl lg:text-6xl tracking-tighter font-black",
+      "h2": "text-2xl sm:text-3xl lg:text-4xl tracking-tight font-extrabold",
+      "h3": "text-xl sm:text-2xl font-bold",
+      "body": "text-base leading-relaxed",
+      "labels_overlines": "text-xs tracking-[0.2em] uppercase font-semibold"
+    }
+  },
+  "colors": {
+    "light_mode": {
+      "background": "#FFFFFF",
+      "surface": "#F4F4F5",
+      "surface_hover": "#E4E4E7",
+      "text_primary": "#09090B",
+      "text_secondary": "#52525B",
+      "border": "#E4E4E7"
+    },
+    "dark_mode": {
+      "background": "#09090B",
+      "surface": "#18181B",
+      "surface_hover": "#27272A",
+      "text_primary": "#FAFAFA",
+      "text_secondary": "#A1A1AA",
+      "border": "#27272A"
+    },
+    "brand_accents": {
+      "primary": {
+        "hex": "#09090B",
+        "dark_mode_hex": "#FAFAFA",
+        "usage": "Primary CTAs like 'ATTENDANCE' button, Login buttons."
+      },
+      "status_success": {
+        "hex": "#34C759",
+        "usage": "Present status, Check-in successful toast, Face recognized overlay."
+      },
+      "status_warning": {
+        "hex": "#FFCC00",
+        "text_contrast": "#000000",
+        "usage": "Already checked out, Late arrival."
+      },
+      "status_error": {
+        "hex": "#FF3B30",
+        "usage": "Absent, Outside company premises, Face not recognized."
+      },
+      "highlight": {
+        "hex": "#002FA7",
+        "usage": "Admin active tabs, Selected filters, Geofence radius circle."
+      }
+    },
+    "contrast_rules": "All text must meet minimum 4.5:1 ratio. Hover states must explicitly set text color."
+  },
+  "layout_and_spacing": {
+    "spacing_scale": "Tailwind standard (p-2, p-4, p-6, p-8, p-12). Use generous padding (p-8 or p-12) for Kiosk elements.",
+    "kiosk_mode": {
+      "grid": "grid-cols-1",
+      "alignment": "Center everything vertically and horizontally. Make the 'ATTENDANCE' button massive (e.g., h-32, text-3xl) to act as a touch target.",
+      "camera_viewport": "Max height 60vh. Maintain aspect ratio. Add 'Grid Borders' to frame the camera in a technical, objective way."
+    },
+    "admin_dashboard": {
+      "grid": "The 'Control Room' Protocol: grid-cols-1 md:grid-cols-3 lg:grid-cols-4. Tight gaps (gap-4 or gap-6).",
+      "kpi_cards": "col-span-1. Flat background, 1px subtle border, no shadow.",
+      "main_table": "col-span-full or col-span-3. Use pure HTML + Tailwind for dense data."
+    }
+  },
+  "components_strategy": {
+    "base_library": "shadcn/ui",
+    "kiosk_attendance_screen": {
+      "type": "Custom HTML/Tailwind",
+      "features": "Single large 'ATTENDANCE' button. Minimalistic camera view.",
+      "face_overlay": "Bounding box overlay tracking the detected face. Subtly animated scanning line (using CSS/Framer Motion). Color shifts: White (Scanning) -> Green (Success) / Red (Failure)."
+    },
+    "admin_forms_and_tables": {
+      "type": "shadcn/ui customized",
+      "forms": "Use shadcn Input, Select, and Form for Add/Edit Employee, Settings. Use pure functional styles. 1px solid borders, sharp corners (rounded-none or rounded-sm).",
+      "tables": "Dense, highly scannable tables. Left align everything except numbers/status icons."
+    },
+    "face_registration_wizard": {
+      "type": "Custom Layout",
+      "features": "Linear progression. Show 5 explicit states (Front, Left, Right, Slight Up, Slight Down) with plain-language instructions. Use a progress bar."
+    },
+    "feedback_toasts": {
+      "library": "sonner",
+      "position": "top-center (for kiosk to be highly visible)",
+      "styling": "High contrast backgrounds matching status colors (Green for success, Red for failure) to ensure instant visibility."
+    }
+  },
+  "surface_styles": {
+    "kiosk_background": "Solid background. Use subtle 'Grid Borders' to give a technical/architectural feel.",
+    "cards": "Flat background, 1px border (border-border), rounded-sm. No shadows by default. On hover: slight lift (-translate-y-0.5) and darkens border.",
+    "glassmorphism": "Avoid glassmorphism. Use flat, solid surfaces for maximum clarity (Swiss Brutalism)."
+  },
+  "motion_and_interactions": {
+    "hover_states": "Crisp transitions. focus:ring-2 focus:ring-offset-2 focus:ring-primary.",
+    "kiosk_scan": "Use framer-motion for the face detection bounding box and a looping vertical or horizontal scan line over the camera viewport.",
+    "page_transitions": "Instant or very fast fade (0.15s) to feel highly performant."
+  },
+  "assets_and_media": {
+    "icons": {
+      "library": "@phosphor-icons/react",
+      "style": "Duotone or Regular. Use for admin sidebar, status indicators, and form field icons."
+    },
+    "images": {
+      "backgrounds": [
+        {
+          "url": "https://images.unsplash.com/photo-1488972685288-c3fd157d7c7a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2OTV8MHwxfHNlYXJjaHwyfHxhYnN0cmFjdCUyMGdlb21ldHJpYyUyMGFyY2hpdGVjdHVyZSUyMG1vZGVybnxlbnwwfHx8fDE3ODEwNzE1OTd8MA&ixlib=rb-4.1.0&q=85",
+          "category": "Admin Login Background",
+          "description": "Architectural modern gray building, adds objective structure to the login screen."
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1498262257252-c282316270bc?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2OTV8MHwxfHNlYXJjaHwzfHxhYnN0cmFjdCUyMGdlb21ldHJpYyUyMGFyY2hpdGVjdHVyZSUyMG1vZGVybnxlbnwwfHx8fDE3ODEwNzE1OTd8MA&ixlib=rb-4.1.0&q=85",
+          "category": "Kiosk Background overlay",
+          "description": "Subtle gray geometric pattern to add texture behind the kiosk view without distraction. Apply opacity 5-10%."
+        }
+      ],
+      "placeholders": [
+        {
+          "url": "https://images.unsplash.com/photo-1506863530036-1efeddceb993?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2OTV8MHwxfHNlYXJjaHwyfHxwcm9mZXNzaW9uYWwlMjBwb3J0cmFpdCUyMGhlYWRzaG90fGVufDB8fHx8MTc4MTA3MTU5N3ww&ixlib=rb-4.1.0&q=85",
+          "category": "Employee Avatar 1",
+          "description": "Grayscale photo of woman for employee mock data."
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2OTV8MHwxfHNlYXJjaHwxfHxwcm9mZXNzaW9uYWwlMjBwb3J0cmFpdCUyMGhlYWRzaG90fGVufDB8fHx8MTc4MTA3MTU5N3ww&ixlib=rb-4.1.0&q=85",
+          "category": "Employee Avatar 2",
+          "description": "Man portrait for employee mock data."
+        }
+      ]
+    }
+  },
+  "testing_and_qa": {
+    "required_attributes": "All interactive elements (buttons, inputs, toggles, list items) MUST include a 'data-testid' attribute in kebab-case. Examples: 'kiosk-attendance-btn', 'admin-login-submit', 'employee-table-row', 'face-scan-viewport'."
+  },
+  "instructions_to_main_agent": [
+    "Use .jsx and .js extensions, avoiding any TypeScript specific syntax. React components must be functional.",
+    "Strictly adhere to the pure HTML/Tailwind component strategy for complex Kiosk UI layouts, only using Shadcn for forms and admin widgets.",
+    "Do not use generic 'Inter' font. Import and configure Cabinet Grotesk for headings and IBM Plex Sans for body. Add these to Tailwind config.",
+    "Implement pure monochrome UI (Archetype 4) for the structure, using color only for semantic feedback (Present, Absent, Late).",
+    "Ensure 'sonner' toasts are styled with solid semantic backgrounds, placed top-center on the Kiosk screen.",
+    "Face detection overlay must have visual states (e.g. searching, recognized, unrecognized) tied to the video feed overlay, simulating technical precision.",
+    "Use Phosphor icons (@phosphor-icons/react). Provide 'data-testid' to every interactive or status-changing element."
+  ]
+}
