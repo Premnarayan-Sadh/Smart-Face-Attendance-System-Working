@@ -43,10 +43,10 @@ async def get_current_admin(creds: HTTPAuthorizationCredentials = Depends(bearer
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Missing token")
     try:
         payload = decode_token(creds.credentials)
-    except jwt.ExpiredSignatureError:
-        raise HTTPException(status_code=401, detail="Token expired")
-    except Exception:
-        raise HTTPException(status_code=401, detail="Invalid token")
-    if payload.get("role") != "admin":
+    except jwt.ExpiredSignatureError as e:
+        raise HTTPException(status_code=401, detail="Token expired") from e
+    except Exception as e:
+        raise HTTPException(status_code=401, detail="Invalid token") from e
+    if not isinstance(payload, dict) or payload.get("role") != "admin":
         raise HTTPException(status_code=403, detail="Forbidden")
     return payload
